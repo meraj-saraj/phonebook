@@ -1,6 +1,6 @@
 def get_contact_number():
     while True:
-        number = input("Please enter contact number: ")
+        number = input("Please enter contact number: ").strip()
 
         if len(number) != 11 :
             print("The entered number must be 11 digits long.")
@@ -16,3 +16,5 @@ def get_name():
         name = input("Please enter contact name: ").strip().title()
         if len(name) < 3 :
             print("Invalid name.\nThe name must have 3 or more characters.\n")
+        else:
+            return name
