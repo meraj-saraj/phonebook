@@ -1,13 +1,13 @@
-def get_contact_number():
+def get_contact_number(filed_name):
     while True:
-        number = input("Please enter contact number: ").strip()
+        number = input(f"\nPlease enter {filed_name}: ").strip()
 
         if len(number) != 11 :
-            print("The entered number must be 11 digits long.")
+            print("\nThe entered number must be 11 digits long.")
         elif not number.isdigit():
-            print("The contact number must contain only digits.")
+            print("\nThe contact number must contain only digits.")
         elif not number.startswith("09"):
-            print("The contact number must start with '09'.")
+            print("\nThe contact number must start with '09'.")
         else:
             return number
         
