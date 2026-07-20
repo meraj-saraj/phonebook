@@ -73,7 +73,7 @@ def handle_search_by_name():
         if found_contacts:
             for contact in found_contacts:
                 print(contact)
-                return
+            return
         else:
             print("\nContact not found.")
 

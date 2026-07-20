@@ -1,6 +1,6 @@
-def get_contact_number(filed_name):
+def get_contact_number(field_name):
     while True:
-        number = input(f"\nPlease enter {filed_name}: ").strip()
+        number = input(f"\nPlease enter {field_name}: ").strip()
 
         if len(number) != 11 :
             print("\nThe entered number must be 11 digits long.")
