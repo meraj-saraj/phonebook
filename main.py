@@ -28,7 +28,7 @@ def handle_save_contact():
             return
 
         else:
-            print("The contact already exists.")
+            print("The contact number already exists.")
 
 #تابع هندل کردن حذف مخاطب
 def handle_remove():
@@ -43,27 +43,18 @@ def handle_remove():
 
 #تابع هندل ویرایش شماره مخاطب
 def handle_edit_number():
-    while True:
-        contact_number_to_edit = get_contact_number("contact number")
-        new_number = get_contact_number("new contact number")
-        is_edit_number = phonebook.edit_contact_number(contact_number_to_edit,new_number)
-        if is_edit_number:
-            print_done_message("\nEdit contact number")
-            return
-        else:
-            print("\nNew number already exists.")
+    contact_number_to_edit = get_contact_number("contact number")
+    new_number = get_contact_number("new contact number")
+    edit_staus = phonebook.edit_contact_number(contact_number_to_edit,new_number)
+    print(edit_staus)
+
 
 #تابع هندل ویرایش نام مخاطب
 def handle_edit_name():
-    while True:
-        contact_number_to_edit= get_contact_number("contact number")
-        new_name = get_name()
-        is_edit_name = phonebook.edit_contact_name(contact_number_to_edit,new_name)
-        if is_edit_name:
-            print_done_message("Edit contact name")
-            return
-        else:
-            print("\nThis number is not exists.")
+    contact_number_to_edit= get_contact_number("contact number")
+    new_name = get_name()
+    edit_status = phonebook.edit_contact_name(contact_number_to_edit,new_name)
+    print("\n",edit_status)
 
 #تابع هندل عملیات ویرایش
 def handle_edit_item():

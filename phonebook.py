@@ -62,9 +62,12 @@ class PhoneBook:
 
                 if contact_to_edit:
                     contact_to_edit.number = new_number
-                    return True
-            
-        return False
+                    return "Edit successful"
+                else:
+                    return "Current contact not found"
+            else:
+                return "New number already exists"
+        return "The new number is the same as the current number."
         
 
 #تابع ویرایش نام مخاطب
@@ -75,6 +78,6 @@ class PhoneBook:
         contact_to_edit = self.find_contact_by_number(contact_number)
         if contact_to_edit:
             contact_to_edit.name = new_name
-            return True
-        return False
+            return "Edit successful"
+        return "Current contact not found"
         
