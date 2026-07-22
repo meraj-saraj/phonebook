@@ -11,12 +11,12 @@ class DatabaseManager:
 #خروجی:لیستی از همه مخاطبین
     def get_all_contacts(self):
         contacts = []
-        self.cursor.execute("SELCTE * FROM contacts")
+        self.cursor.execute("SELECT * FROM contacts")
 
         rows = self.cursor.fetchall()
 
         for row in rows:
-            contact = Contact(row[0],row[1])
+            contact = Contact(row[1],row[2])
             contacts.append(contact)
 
         return contacts
