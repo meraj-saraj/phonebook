@@ -1,13 +1,13 @@
 from contact import Contact
-from phonebook import PhoneBook
+from database_manager import DatabaseManager
 from helpers import get_contact_number
 from helpers import get_name
 from menu import main_menu 
 from menu import edit_menu
 from menu import search_menu
 
-phonebook = PhoneBook()
 
+database = DatabaseManager()
 
 #تابع چاپ پیام موفقیت عملیات
 #ورودی: نام عملیات 
@@ -22,7 +22,7 @@ def handle_save_contact():
         number = get_contact_number("contact number")
         contact = Contact(name,number)
 
-        is_saved =phonebook.save_contact(contact)
+        is_saved =database.save_contact(contact)
         if is_saved:
             print_done_message("Saved")
             return
@@ -34,7 +34,7 @@ def handle_save_contact():
 def handle_remove():
     while True:
         contact_number = get_contact_number("contact number to remove")
-        is_removed = phonebook.remove_contact(contact_number)
+        is_removed = database.remove_contact(contact_number)
         if is_removed:
             print_done_message("Removed")
             return
@@ -45,7 +45,7 @@ def handle_remove():
 def handle_edit_number():
     contact_number_to_edit = get_contact_number("contact number")
     new_number = get_contact_number("new contact number")
-    edit_staus = phonebook.edit_contact_number(contact_number_to_edit,new_number)
+    edit_staus = database.edit_contact_number(contact_number_to_edit,new_number)
     print(edit_staus)
 
 
@@ -53,7 +53,7 @@ def handle_edit_number():
 def handle_edit_name():
     contact_number_to_edit= get_contact_number("contact number")
     new_name = get_name()
-    edit_status = phonebook.edit_contact_name(contact_number_to_edit,new_name)
+    edit_status = database.edit_contact_name(contact_number_to_edit,new_name)
     print("\n",edit_status)
 
 #تابع هندل عملیات ویرایش
@@ -69,7 +69,7 @@ def handle_edit_item():
 def handle_search_by_name():
     while True:
         name = get_name()
-        found_contacts = phonebook.find_contact_by_name(name)
+        found_contacts = database.find_contact_by_name(name)
         if found_contacts:
             for contact in found_contacts:
                 print(contact)
@@ -81,7 +81,7 @@ def handle_search_by_name():
 def handle_search_by_number():
     contact_number = get_contact_number("contact number")
 
-    found_contact = phonebook.find_contact_by_number(contact_number)
+    found_contact = database.find_contact_by_number(contact_number)
     if found_contact:
         print(found_contact)
 
@@ -103,7 +103,7 @@ def handle_search():
 
 #تابع نمایش همه مخاطبین
 def show_all_contacts():
-    contacts = phonebook.contacts
+    contacts = database.get_all_contacts()
     if not contacts:
         print("\nContacts not found.")
         return
