@@ -6,6 +6,21 @@ class DatabaseManager:
         self.connection = sqlite3.connect("phonebook.db")
         self.cursor = self.connection.cursor()
         self.create_contacts_table()
+
+#تابع گرفتن همه مخاطبین
+#خروجی:لیستی از همه مخاطبین
+    def get_all_contacts(self):
+        contacts = []
+        self.cursor.execute("SELCTE * FROM contacts")
+
+        rows = self.cursor.fetchall()
+
+        for row in rows:
+            contact = Contact(row[0],row[1])
+            contacts.append(contact)
+
+        return contacts
+
 #تابع ایجاد جدول در دیتابیس
     def create_contacts_table(self):
         self.cursor.execute('''CREATE TABLE IF NOT EXISTS contacts(
